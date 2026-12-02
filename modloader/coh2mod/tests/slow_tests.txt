@@ -1,0 +1,35 @@
+# Tests marked `slow` by conftest.py (no marks inside the test files).
+# Quick suite: python -m pytest coh2mod/tests -q -n 12 -m "not slow"
+# One entry per line: a test node id, or a test file (marks every test in it).
+# Source: serial run 2026-11-11 with --durations=60; every test whose call took 2.0 s or more,
+# plus the frozen-exe files (they run coh2mod.exe and wait on it).
+
+# frozen exe (whole files)
+coh2mod/tests/test_a3_frozen.py
+coh2mod/tests/test_editor_frozen.py
+coh2mod/tests/test_launcher_frozen.py
+
+# call >= 2.0 s
+coh2mod/tests/test_soundfx_index.py::test_look_fields_in_index
+coh2mod/tests/test_soundfx_index.py::test_cache_is_used
+coh2mod/tests/test_soundfx_index.py::test_index_counts_and_mosin
+coh2mod/tests/test_editor_effects.py::test_repaint_writes_tables_and_pngs
+coh2mod/tests/test_catalog_buildings.py::test_scan_buildings_rows_and_sets
+coh2mod/tests/test_catalog_buildings.py::test_load_buildings_caches
+coh2mod/tests/test_paths.py::test_leaves_round_trip_on_stock
+coh2mod/tests/test_importart_building.py::test_building_recipe_written_and_builds
+coh2mod/tests/test_importart_building.py::test_building_opened_by_path_is_refused
+coh2mod/tests/test_importart_building.py::test_reexport_keeps_hand_edits_and_renames
+coh2mod/tests/test_buildings_art.py::test_direct_model_with_mesh_rebuilds_both_rgm
+coh2mod/tests/test_open_building.py::test_open_building_writes_its_shared_textures
+coh2mod/tests/test_open_building.py::test_open_building_by_its_blueprint_name
+coh2mod/tests/test_blender_roundtrip.py::test_compare_loose_uv_float_tolerance
+coh2mod/tests/test_open_cmd.py::test_open_by_model_path_and_rgm
+coh2mod/tests/test_a3_mcp.py::test_server_lists_the_tools_and_answers
+coh2mod/tests/test_a3_mcp.py::test_blender_not_listening_is_a_plain_error
+coh2mod/tests/test_build_soldier_anims.py::test_all_scope_writes_stock_rels
+coh2mod/tests/test_launcher_join.py::test_cant_reach_changes_nothing
+coh2mod/tests/test_launcher_join.py::test_cant_reach
+coh2mod/tests/test_rga.py::test_every_stock_file_writes_back_byte_equal
+coh2mod/tests/test_a3_listener_net.py::test_nobody_listening_is_connection_refused
+coh2mod/tests/test_open_in_blender.py::test_request_nobody_listening_is_oserror

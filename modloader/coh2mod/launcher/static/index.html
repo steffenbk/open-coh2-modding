@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoH2 Mod Launcher</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <strong>CoH2 Mod Launcher</strong>
+  <span id="version" class="muted"></span>
+  <span class="grow"></span>
+  <button id="quit">Quit</button>
+</header>
+<ul id="messages" hidden></ul>
+<main>
+  <section id="game-box">
+    <h2>Game folder</h2>
+    <p id="game" class="path"></p>
+    <p id="loader" class="muted"></p>
+    <div class="line">
+      <input id="game-dir" placeholder="Company of Heroes 2 folder (has RelicCoH2.exe)">
+      <button id="set-game">Set</button>
+    </div>
+  </section>
+  <section id="install-box" hidden>
+    <h2>Player package</h2>
+    <p id="package"></p>
+    <button id="install">Install from this package</button>
+  </section>
+  <section id="mods-box">
+    <h2>Mod</h2>
+    <ul id="mods"></ul>
+  </section>
+  <section id="join-box">
+    <h2>Join a friend</h2>
+    <div class="line">
+      <input id="join-ip" placeholder="host's IP, like 26.12.34.56">
+      <button id="join">Join</button>
+    </div>
+    <p id="join-result" class="muted"></p>
+  </section>
+  <section id="host-box" hidden>
+    <h2>Host a match</h2>
+    <div class="line">
+      <select id="host-ip"></select>
+      <button id="host">Host</button>
+      <button id="restart" hidden>Restart server</button>
+    </div>
+    <p class="muted">Your certificate: <span id="host-cert"></span></p>
+    <div id="friend-box" hidden>
+      <h3>Tell your friend</h3>
+      <pre id="friend"></pre>
+      <button class="copy" data-for="friend">Copy</button>
+    </div>
+    <h3>Firewall (run once in an admin PowerShell; the launcher never changes it)</h3>
+    <pre id="firewall"></pre>
+    <button class="copy" data-for="firewall">Copy</button>
+  </section>
+  <section id="pack-box">
+    <h2>Share the mod</h2>
+    <button id="pack">Pack player zip</button>
+    <p id="pack-result" class="path"></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

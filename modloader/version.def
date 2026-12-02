@@ -1,0 +1,18 @@
+LIBRARY version
+EXPORTS
+    GetFileVersionInfoA     = Hook_GetFileVersionInfoA
+    GetFileVersionInfoW     = Hook_GetFileVersionInfoW
+    GetFileVersionInfoSizeA = Hook_GetFileVersionInfoSizeA
+    GetFileVersionInfoSizeW = Hook_GetFileVersionInfoSizeW
+    VerQueryValueA          = Hook_VerQueryValueA
+    VerQueryValueW          = Hook_VerQueryValueW
+    GetFileVersionInfoExA   = Hook_GetFileVersionInfoExA
+    GetFileVersionInfoExW   = Hook_GetFileVersionInfoExW
+    GetFileVersionInfoSizeExA = Hook_GetFileVersionInfoSizeExA
+    GetFileVersionInfoSizeExW = Hook_GetFileVersionInfoSizeExW
+    VerFindFileA            = Hook_VerFindFileA
+    VerFindFileW            = Hook_VerFindFileW
+    VerInstallFileA         = Hook_VerInstallFileA
+    VerInstallFileW         = Hook_VerInstallFileW
+    VerLanguageNameA        = Hook_VerLanguageNameA
+    VerLanguageNameW        = Hook_VerLanguageNameW

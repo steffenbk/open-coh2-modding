@@ -1,0 +1,207 @@
+;; //////////////////////////////////////////////////////////////////
+;; File    : RelicCoH2.module
+;; Desc    : RelicCoH2 Mod descriptor file.
+;; 
+;; (c) 2011 Relic Entertainment
+;; 
+
+[global]
+
+;; Name must match the one in pipeline.ini
+
+SpeechManagerCache = SpeechManagerCoH2.cache
+ModPackCurrentFolder =
+ScenarioPackFolder = mods\scenarios
+PropertyBagGroupPackFolder = mods\tuning
+WinConditionPackFolder = mods\gamemode
+AssetPackFolder = mods\assets
+SkinPackFolder = mods\skins
+DecalPackFolder = mods\decals
+FaceplatePackFolder = mods\faceplates
+FatalityPackFolder = mods\fatalities
+CommanderPackFolder = mods\commanders
+RacePackFolder = mods\armies
+
+[locale:English]
+folder = CoH2\Locale\English
+
+[locale:French]
+folder = CoH2\Locale\French
+
+[locale:Italian]
+folder = CoH2\Locale\Italian
+
+[locale:German]
+folder = CoH2\Locale\German
+
+[locale:Spanish]
+folder = CoH2\Locale\Spanish
+
+[locale:Polish]
+folder = CoH2\Locale\Polish
+
+[locale:Russian]
+folder = CoH2\Locale\Russian
+
+[locale:Czech]
+folder = CoH2\Locale\Czech
+
+[locale:preview]
+folder = CoH2\DataPreview
+
+[attrib:common]
+required = 2
+archive.01 = CoH2\Archives\AttribArchive
+
+;; Map preview alias (to allow deletions)
+[preview:common]
+folder = CoH2\DataPreview
+
+;; Also map preview folders as overlays on data
+[data:previewoverlay:01]
+folder = CoH2\DataPreview
+
+[movies:common]
+folder = CoH2\Movies
+
+[data:ui_low:01]
+required = 1
+folder = CoH2\UILow
+archive.01 = CoH2\Archives\UILow
+
+[data:ui_high:01]
+required = 1
+folder = CoH2\UIHigh
+archive.01 = CoH2\Archives\UIHigh
+
+[data:common:01]
+required = 1
+folder = CoH2\Data
+archive.01 = CoH2\Archives\Data
+archive.02 = CoH2\Archives\Sound
+archive.03 = CoH2\Archives\SoundXP1
+archive.04 = CoH2\Archives\ArtArmies
+archive.05 = CoH2\Archives\ArtEnvironment
+archive.06 = CoH2\Archives\ArtGermanEF
+archive.07 = CoH2\Archives\ArtSovietEF
+archive.08 = CoH2\Archives\ArtAEF
+archive.09 = CoH2\Archives\ArtAEFSkins
+archive.10 = CoH2\Archives\ArtWestGerman
+archive.11 = CoH2\Archives\SoundXP2
+archive.12 = CoH2\Archives\ArtBritish
+
+[data:common:02]
+folder = CoH2\Data
+archive.01 = CoH2\Archives\Autotest
+archive.02 = CoH2\Archives\MPScenarios
+archive.03 = CoH2\Archives\MPXP1Scenarios
+archive.04 = CoH2\Archives\SPScenariosEF
+archive.05 = CoH2\Archives\TOWScenarios
+archive.06 = CoH2\Archives\DLC1Scenarios
+archive.07 = CoH2\Archives\DLC2Scenarios
+archive.08 = CoH2\Archives\DLC3Scenarios
+archive.09 = CoH2\Archives\SPScenariosAA
+
+[data:sound_low:01]
+required = 1
+folder = CoH2\DataSoundLow
+archive.01 = CoH2\Archives\SoundLow
+archive.02 = CoH2\Archives\SoundLowXP1
+archive.03 = CoH2\Archives\SoundLowXP2
+
+[data:sound_high:01]
+required = 1
+folder = CoH2\DataSoundHigh
+archive.01 = CoH2\Archives\SoundHigh
+archive.02 = CoH2\Archives\SoundHighXP1
+archive.03 = CoH2\Archives\SoundHighXP2
+
+[data:art_low:01]
+required = 1
+folder = CoH2\DataArtLow
+archive.01 = CoH2\Archives\ArtLow
+archive.02 = CoH2\Archives\ArtLowXP1
+archive.03 = CoH2\Archives\ArtLowXP2
+
+[data:art_high:01]
+required = 1
+folder = CoH2\DataArtHigh
+archive.01 = CoH2\Archives\ArtHigh
+archive.02 = CoH2\Archives\ArtHighXP1
+archive.03 = CoH2\Archives\ArtHighXP2
+
+[data:english:01]
+required = 1
+folder = CoH2\locale\english
+archive.01 = CoH2\Archives\SoundSpeechEnglish
+
+[data:english:02]
+folder = CoH2\locale\english
+archive.01 = CoH2\Archives\SoundSPSpeechEFEnglish
+archive.02 = CoH2\Archives\SoundSpeechDLCEnglish
+archive.03 = CoH2\Archives\SoundSpeechXP1English
+archive.04 = CoH2\Archives\SoundSpeechAAEnglish
+archive.05 = CoH2\Archives\SoundSpeechXP2English
+
+[data:french:01]
+folder = CoH2\locale\french
+archive.01 = CoH2\Archives\SoundSpeechFrench
+archive.02 = CoH2\Archives\SoundSPSpeechEFFrench
+archive.03 = CoH2\Archives\SoundSpeechDLCFrench
+archive.04 = CoH2\Archives\SoundSpeechXP1French
+archive.05 = CoH2\Archives\SoundSpeechAAFrench
+archive.06 = CoH2\Archives\SoundSpeechXP2French
+
+[data:italian:01]
+folder = CoH2\locale\italian
+archive.01 = CoH2\Archives\SoundSpeechEnglish
+archive.02 = CoH2\Archives\SoundSPSpeechEFEnglish
+archive.03 = CoH2\Archives\SoundSpeechDLCEnglish
+archive.04 = CoH2\Archives\SoundSpeechXP1English
+archive.05 = CoH2\Archives\SoundSpeechAAEnglish
+archive.06 = CoH2\Archives\SoundSpeechXP2English
+
+[data:german:01]
+folder = CoH2\locale\german
+archive.01 = CoH2\Archives\SoundSpeechGerman
+archive.02 = CoH2\Archives\SoundSPSpeechEFGerman
+archive.03 = CoH2\Archives\SoundSpeechDLCGerman
+archive.04 = CoH2\Archives\SoundSpeechXP1German
+archive.05 = CoH2\Archives\SoundSpeechAAGerman
+archive.06 = CoH2\Archives\SoundSpeechXP2German
+
+[data:spanish:01]
+folder = CoH2\locale\spanish
+archive.01 = CoH2\Archives\SoundSpeechSpanish
+archive.02 = CoH2\Archives\SoundSPSpeechEFSpanish
+archive.03 = CoH2\Archives\SoundSpeechDLCSpanish
+archive.04 = CoH2\Archives\SoundSpeechXP1Spanish
+archive.05 = CoH2\Archives\SoundSpeechAASpanish
+archive.06 = CoH2\Archives\SoundSpeechXP2Spanish
+
+[data:polish:01]
+folder = CoH2\locale\polish
+archive.01 = CoH2\Archives\SoundSpeechPolish
+archive.02 = CoH2\Archives\SoundSPSpeechEFPolish
+archive.03 = CoH2\Archives\SoundSpeechDLCPolish
+archive.04 = CoH2\Archives\SoundSpeechXP1Polish
+archive.05 = CoH2\Archives\SoundSpeechAAPolish
+archive.06 = CoH2\Archives\SoundSpeechXP2Polish
+
+[data:russian:01]
+folder = CoH2\locale\russian
+archive.01 = CoH2\Archives\SoundSpeechRussian
+archive.02 = CoH2\Archives\SoundSPSpeechEFRussian
+archive.03 = CoH2\Archives\SoundSpeechDLCRussian
+archive.04 = CoH2\Archives\SoundSpeechXP1Russian
+archive.05 = CoH2\Archives\SoundSpeechAARussian
+archive.06 = CoH2\Archives\SoundSpeechXP2Russian
+
+[data:czech:01]
+folder = CoH2\locale\czech
+archive.01 = CoH2\Archives\SoundSpeechEnglish
+archive.02 = CoH2\Archives\SoundSPSpeechEFEnglish
+archive.03 = CoH2\Archives\SoundSpeechDLCEnglish
+archive.04 = CoH2\Archives\SoundSpeechXP1English
+archive.05 = CoH2\Archives\SoundSpeechAAEnglish
+archive.06 = CoH2\Archives\SoundSpeechXP2English

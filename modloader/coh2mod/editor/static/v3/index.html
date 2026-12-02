@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoH2 Mod Editor</title>
+<link rel="stylesheet" href="/v3/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="wordmark"><b>CoH2 Mod Editor</b><small>BUILD &middot; BALANCE &middot; TEST</small></div>
+    <div class="vsep"></div>
+    <button class="projbtn" id="projbtn" title="Switch, open or start a project; quit the editor">
+      <svg class="i"><use href="#i-folder"/></svg><span><small>Project</small><b id="proj-name"></b></span><svg class="i" style="width:14px;color:var(--muted)"><use href="#i-down"/></svg></button>
+    <nav class="pipeline" id="pipeline" aria-label="Where the editor sits in your tool chain"></nav>
+    <div class="vsep"></div>
+    <button class="btn ghost icon" id="b-undo" disabled title="Nothing to undo"><svg class="i"><use href="#i-undo"/></svg></button>
+    <button class="btn ghost icon" id="b-redo" disabled title="Nothing to redo"><svg class="i"><use href="#i-redo"/></svg></button>
+    <button class="btn ghost icon" id="b-settings" title="Settings: game, private server and BattleServer folders"><svg class="i"><use href="#i-gear"/></svg></button>
+    <button class="btn ghost icon" id="b-help" title="How the editor works"><svg class="i"><use href="#i-help"/></svg></button>
+  </header>
+
+  <div class="workspace">
+    <aside class="side" id="side"></aside>
+    <main class="main" id="main"></main>
+  </div>
+
+  <section class="output" id="output" hidden>
+    <div class="out-h"><b>Build &amp; test results</b><span class="grow"></span>
+      <button class="btn sm ghost" id="out-clear">Clear</button>
+      <button class="btn sm ghost icon" id="out-close" title="Hide"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="out-body" id="out-body"></div>
+  </section>
+
+  <footer class="statusbar">
+    <button class="sb ok" id="sb-last" title="Show build and test results"></button>
+    <span class="grow"></span>
+    <button class="sb r" id="sb-folders" title="Open Settings"></button>
+    <span class="sb r" style="cursor:default" id="sb-project"></span>
+    <span class="sb r" style="cursor:default" id="sb-version"></span>
+  </footer>
+</div>
+<div id="toasts"></div>
+<div id="tip" class="tip" hidden></div>
+<dialog id="d-confirm"></dialog><dialog id="d-settings"></dialog><dialog id="d-projects"></dialog><dialog id="d-help"></dialog>
+<dialog id="d-sound" class="wide"></dialog><dialog id="d-bb" class="wide"></dialog>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.4.2 4 1.7 4.5 4.3"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 4l6 6-2 2-6-6z"/><path d="M12 8L4 16a1.4 1.4 0 0 0 2 2l8-8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><path d="M12 17.2v.1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5M12 17.4v.1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.3 2.1-3 2.1-1.3 0-2.4-.5-3-1.4M12 6v1.8M12 16.3V18"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-boot" viewBox="0 0 24 24"><path d="M5 18l3-12h5l1 6 5 2v4z"/></symbol>
+  <symbol id="i-group" viewBox="0 0 24 24"><circle cx="6.5" cy="9" r="2.2"/><circle cx="12" cy="7.5" r="2.5"/><circle cx="17.5" cy="9" r="2.2"/><path d="M3 18c.4-2.6 1.8-4 3.5-4M21 18c-.4-2.6-1.8-4-3.5-4M7.5 18.5c.4-3.2 2.2-5 4.5-5s4.1 1.8 4.5 5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 3h5"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.2 3.2M15.2 15.2l3.2 3.2M5.6 18.4l3.2-3.2M15.2 8.8l3.2-3.2"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M19.5 3.5l-9 9 2 2 9-9z"/><path d="M10.5 12.5c-2.5 0-4 1.5-4 3.5 0 1.3-.8 2.5-2.5 3 3.5 1 8.5.5 8.5-4.5z"/></symbol>
+  <symbol id="i-spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.1M4.5 12h.1M4.5 18h.1"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M14 4H6v16h8"/><path d="M11 12h10M18 9l3 3-3 3"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol>
+  <symbol id="i-engine" viewBox="0 0 24 24"><rect x="4" y="8" width="13" height="10" rx="1.5"/><path d="M8 8V5h5v3M17 11h3v4h-3M4 13H2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 0 0-6 6"/></symbol>
+  <symbol id="i-columns" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+  <!-- unit art: helmeted soldier bust, tank, gun -->
+  <symbol id="art-soldier" viewBox="0 0 64 64"><g fill="rgba(10,12,6,.85)"><path d="M17 30c0-10 7-17 15-17s15 7 15 17c2 .3 3.5 1.5 3.5 3H13.5c0-1.5 1.5-2.7 3.5-3z"/><path d="M22 34h20c0 7-4 12-10 12s-10-5-10-12z"/><path d="M10 64c1-9 8-15 22-15s21 6 22 15z"/></g><path d="M20 27c3-6 8-9 12-9" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="art-tank" viewBox="0 0 64 64"><g fill="rgba(10,12,6,.85)"><rect x="8" y="38" width="48" height="12" rx="6"/><path d="M14 38l4-9h24l4 9z"/><rect x="24" y="23" width="16" height="8" rx="2"/><rect x="38" y="25" width="22" height="3" rx="1.5"/></g><g fill="rgba(255,255,255,.14)"><circle cx="16" cy="44" r="2.5"/><circle cx="26" cy="44" r="2.5"/><circle cx="38" cy="44" r="2.5"/><circle cx="48" cy="44" r="2.5"/></g></symbol>
+  <symbol id="art-gun" viewBox="0 0 64 64"><g fill="rgba(10,12,6,.85)"><rect x="6" y="30" width="40" height="4" rx="2" transform="rotate(-12 26 32)"/><path d="M30 36h14l6 14h-6l-4-8h-8z"/><circle cx="24" cy="46" r="7"/><path d="M40 30l12-6 2 4-12 6z"/></g></symbol>
+  <symbol id="art-truck" viewBox="0 0 64 64"><g fill="rgba(10,12,6,.85)"><rect x="6" y="28" width="32" height="16" rx="2"/><path d="M38 32h10l8 7v5H38z"/></g><g fill="rgba(255,255,255,.14)"><circle cx="16" cy="46" r="4"/><circle cx="46" cy="46" r="4"/></g></symbol>
+  <symbol id="art-bunker" viewBox="0 0 64 64"><g fill="rgba(10,12,6,.85)"><path d="M6 50c2-14 12-22 26-22s24 8 26 22z"/></g><rect x="22" y="38" width="20" height="3" fill="rgba(255,255,255,.18)"/></symbol>
+  <symbol id="art-rifle" viewBox="0 0 64 24"><path d="M2 12h34l4-2h20v3H44l-6 3H22l-4 5h-6l3-5H2z" fill="currentColor" opacity=".8"/></symbol>
+  <symbol id="art-smg" viewBox="0 0 64 24"><path d="M6 10h40l4-2h10v3H50v3H38l-2 7h-5l1-7H20l-4 6h-6l3-6H6z" fill="currentColor" opacity=".8"/><circle cx="30" cy="16" r="4" fill="currentColor" opacity=".6"/></symbol>
+</svg>
+
+<!-- page script: plain scripts in this order (they share the page's global names) -->
+<script src="/v3/js/01-names.js"></script>
+<script src="/v3/js/02-state.js"></script>
+<script src="/v3/js/03-helpers.js"></script>
+<script src="/v3/js/04-data.js"></script>
+<script src="/v3/js/05-save.js"></script>
+<script src="/v3/js/06-steps.js"></script>
+<script src="/v3/js/07-shell.js"></script>
+<script src="/v3/js/08-views-overview.js"></script>
+<script src="/v3/js/09-views-requirements.js"></script>
+<script src="/v3/js/10-views-abilities-commanders.js"></script>
+<script src="/v3/js/11-views-packs-compare-history.js"></script>
+<script src="/v3/js/12-unit-page.js"></script>
+<script src="/v3/js/13-new-unit.js"></script>
+<script src="/v3/js/14-build.js"></script>
+<script src="/v3/js/15-dialogs.js"></script>
+<script src="/v3/js/16-events.js"></script>
+<script src="/v3/js/17-start.js"></script>
+<script src="/v3/js/18-ingame.js"></script>
+</body>
+</html>
